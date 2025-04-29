@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Projects</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            font-family: Arial, sans-serif;
+            background: #000; /* Pure black background */
+        }
+
+        .projects-container {
+            position: relative;
+            min-height: 100vh;
+            padding: 100px 20px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .project-box {
+            height: 300px;
+            border-radius: 15px;
+            position: relative;
+            overflow: hidden; /* Crucial for containing the pattern */
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .pattern-mask {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('background.png') center center;
+            background-size: cover;
+            z-index: 0;
+            filter: contrast(1.2);
+        }
+
+        .project-content {
+            position: relative;
+            z-index: 2;
+            padding: 25px;
+            color: white;
+            height: 100%;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.7); /* Semi-transparent overlay */
+        }
+
+        .project-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        @media (max-width: 768px) {
+            .projects-container {
+                grid-template-columns: 1fr;
+                max-width: 500px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="projects-container">
+        <!-- Row 1 -->
+        <div class="project-box">
+            <div class="pattern-mask"></div>
+            <div class="project-content">
+                <h2>Project 1</h2>
+                <p>Description of project 1</p>
+            </div>
+        </div>
+        <div class="project-box">
+            <div class="pattern-mask"></div>
+            <div class="project-content">
+                <h2>Project 2</h2>
+                <p>Description of project 2</p>
+            </div>
+        </div>
+        <div class="project-box">
+            <div class="pattern-mask"></div>
+            <div class="project-content">
+                <h2>Project 3</h2>
+                <p>Description of project 3</p>
+            </div>
+        </div>
+
+        <!-- Row 2 -->
+        <div class="project-box">
+            <div class="pattern-mask"></div>
+            <div class="project-content">
+                <h2>Project 4</h2>
+                <p>Description of project 4</p>
+            </div>
+        </div>
+        <div class="project-box">
+            <div class="pattern-mask"></div>
+            <div class="project-content">
+                <h2>Project 5</h2>
+                <p>Description of project 5</p>
+            </div>
+        </div>
+        <div class="project-box">
+            <div class="pattern-mask"></div>
+            <div class="project-content">
+                <h2>Project 6</h2>
+                <p>Description of project 6</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Single background image with parallax effect
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            document.querySelectorAll('.pattern-mask').forEach(mask => {
+                mask.style.backgroundPosition = `center ${scrolled * 0.5}px`;
+            });
+        });
+
+        // Randomize initial pattern positions
+        document.querySelectorAll('.pattern-mask').forEach(mask => {
+            const x = Math.random() * 100;
+            const y = Math.random() * 100;
+            mask.style.backgroundPosition = `${x}% ${y}%`;
+        });
+    </script>
+</body>
+</html>
