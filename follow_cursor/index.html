@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Smooth-Pulse Olympic Eight</title>
+  <style>
+    html,body{margin:0;height:100%;overflow:hidden;background:#d0ecff;}
+
+    /* ─── Boat wrapper (moves / rotates toward cursor) ─────────── */
+    #boatWrapper{
+      position:absolute;
+      top:50%;left:50%;
+      transform:translate(-50%,-50%) rotate(0deg);
+      pointer-events:none;
+      /* smooth glide between pulse positions */
+      transition:left 0.55s ease-out, top 0.55s ease-out, transform 0.55s ease-out;
+    }
+
+    /* Inner wrapper adds a subtle surge every stroke */
+    #pulseWrapper{animation:pulse 2s infinite ease-in-out;}
+
+    svg{width:320px;height:115px;overflow:visible;}
+
+    /* ─── Oar animations ───────────────────────────────────────── */
+    @keyframes strokePort{0%,100%{transform:rotate(-35deg);}50%{transform:rotate(35deg);}}
+    @keyframes strokeStar{0%,100%{transform:rotate(35deg);}50%{transform:rotate(-35deg);}}
+
+    .oar{stroke:#000;stroke-width:2;stroke-linecap:round;transform-box:fill-box;}
+    .port{animation:strokePort 2s infinite ease-in-out;}
+    /* Starboard blades pivot 4px right, 38px down inside their bbox to line up with the gunwale */
+    .star{animation:strokeStar 2s infinite ease-in-out;}
+
+    /* Shell surge */
+    @keyframes pulse{0%,100%{transform:translateX(0);}50%{transform:translateX(14px);}}
+  </style>
+</head>
+<body>
+  <div id="boatWrapper">
+    <div id="pulseWrapper">
+      <svg viewBox="0 0 320 115" xmlns="http://www.w3.org/2000/svg">
+        <!-- Hull outline -->
+        <path d="M12 57.5 L75 42.5 L245 42.5 L308 57.5 L245 72.5 L75 72.5 Z"
+              fill="none" stroke="#000" stroke-width="2" />
+        <!-- Hull centerline -->
+        <line x1="12" y1="57.5" x2="308" y2="57.5" stroke="#000" stroke-width="1" />
+
+        <defs>
+          <line id="portBlade" x1="0" y1="0" x2="0" y2="32" />
+          <line id="starBlade" x1="0" y1="0" x2="0" y2="-32" />
+        </defs>
+
+        <!-- Bow pair -->
+        <g class="oar port" style="animation-delay:0s; transform-origin:48px 72.5px;" transform="translate(48 72.5)">
+          <use href="#portBlade" /><rect x="-4" y="32" width="8" height="6" />
+        </g>
+        <g class="oar star" style="animation-delay:0.25s; transform-origin:78px 42.5px;" transform="translate(78 42.5)">
+          <use href="#starBlade" /><rect x="-4" y="-32" width="8" height="6" />
+        </g>
+
+        <!-- 3rd & 4th -->
+        <g class="oar port" style="animation-delay:0.5s; transform-origin:108px 72.5px;" transform="translate(108 72.5)">
+          <use href="#portBlade" /><rect x="-4" y="32" width="8" height="6" />
+        </g>
+        <g class="oar star" style="animation-delay:0.75s; transform-origin:138px 42.5px;" transform="translate(138 42.5)">
+          <use href="#starBlade" /><rect x="-4" y="-32" width="8" height="6" />
+        </g>
+
+        <!-- 5th & 6th -->
+        <g class="oar port" style="animation-delay:1s; transform-origin:168px 72.5px;" transform="translate(168 72.5)">
+          <use href="#portBlade" /><rect x="-4" y="32" width="8" height="6" />
+        </g>
+        <g class="oar star" style="animation-delay:1.25s; transform-origin:198px 42.5px;" transform="translate(198 42.5)">
+          <use href="#starBlade" /><rect x="-4" y="-32" width="8" height="6" />
+        </g>
+
+        <!-- Stroke pair -->
+        <g class="oar port" style="animation-delay:1.5s; transform-origin:228px 72.5px;" transform="translate(228 72.5)">
+          <use href="#portBlade" /><rect x="-4" y="32" width="8" height="6" />
+        </g>
+        <g class="oar star" style="animation-delay:1.75s; transform-origin:258px 42.5px;" transform="translate(258 42.5)">
+          <use href="#starBlade" /><rect x="-4" y="-32" width="8" height="6" />
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    /* ── Cursor-chasing logic ───────────────────────────────────── */
+    const wrapper = document.getElementById('boatWrapper');
+    const pulse   = document.getElementById('pulseWrapper');
+
+    let boatX = window.innerWidth/2;
+    let boatY = window.innerHeight/2;
+    let targetX = boatX;
+    let targetY = boatY;
+    let headingDeg = 0;
+
+    document.addEventListener('mousemove',e=>{targetX=e.clientX;targetY=e.clientY;});
+
+    pulse.addEventListener('animationiteration',()=>{
+      const dx = targetX-boatX;
+      const dy = targetY-boatY;
+      boatX += dx*0.4; // move 40% of gap each stroke
+      boatY += dy*0.4;
+      wrapper.style.left=`${boatX}px`;
+      wrapper.style.top =`${boatY}px`;
+      if(Math.hypot(dx,dy)>1){headingDeg=Math.atan2(dy,dx)*180/Math.PI;}
+      wrapper.style.transform=`translate(-50%,-50%) rotate(${headingDeg}deg)`;
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Single Oar — Pivot Dot Fixed</title>
+<style>
+  :root{
+    --oar-width: 220px;   /* displayed width */
+    --pivot-x: 69%;       /* move left/right inside oar */
+    --pivot-y: 30%;       /* move up/down inside oar */
+    --angle-a: 135deg;
+    --angle-b: 200deg;
+    --period: 1.6s;
+  }
+
+  html, body {
+    height: 100%;
+    margin: 0;
+    background: #cfe9fb;
+    display: grid;
+    place-items: center;
+  }
+
+  .oar-wrap {
+    position: relative;
+    display: inline-block;
+  }
+
+  .oar {
+    width: var(--oar-width);
+    transform-origin: var(--pivot-x) var(--pivot-y);
+    transform: rotate(var(--angle-a));
+    animation: sweep var(--period) ease-in-out infinite alternate both;
+    display: block;
+  }
+
+  @keyframes sweep {
+    from { transform: rotate(var(--angle-a)); }
+    to   { transform: rotate(var(--angle-b)); }
+  }
+
+  /* Blue dot pinned relative to the image, not to page */
+  .pivot-dot {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: blue;
+    border-radius: 50%;
+    /* place dot relative to the oar image box */
+    left: var(--pivot-x);
+    top: var(--pivot-y);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+  <div class="oar-wrap">
+    <img src="oar.png" alt="oar" class="oar">
+    <div class="pivot-dot"></div>
+  </div>
+</body>
+</html>

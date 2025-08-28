@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Animated Rowing Boat</title>
+  <style>
+    /* Layout: fill viewport, center content, and set background color */
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #e0f7fa;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    /* SVG styling: set boat size relative to viewport */
+    svg {
+      width: 80vw;
+      height: 40vh;
+    }
+    /* Sketch style: outlines without fill, simulating hand-drawn lines */
+    .sketch {
+      fill: none;
+      stroke: #000;
+      stroke-width: 2;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+    }
+    /* Define paddle rocking animation: swings between +30° and -30° */
+    @keyframes paddle {
+      0%   { transform: rotate(30deg); }
+      50%  { transform: rotate(-30deg); }
+      100% { transform: rotate(30deg); }
+    }
+    /* Paddle styling: set hinge point and apply animation */
+    .paddle {
+      transform-origin: center bottom;
+      animation: paddle 2s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body>
+  <svg viewBox="0 0 200 100">
+    <!-- Hull front (bow): triangle pointing right -->
+    <!-- Hull (triangle–rectangle–triangle) -->
+    <polygon class="sketch" points="10,50 30,40 30,60" />
+    <!-- Hull body: main rectangular section -->
+    <rect    class="sketch" x="30" y="40" width="140" height="20" />
+    <!-- Hull rear (stern): triangle pointing left -->
+    <polygon class="sketch" points="170,40 190,50 170,60" />
+
+    <!-- Paddles group: eight oars alternating above and below hull -->
+    <g id="paddles">
+      <!-- Paddle template: <g class="paddle" transform="translate(x,y)" style="animation-delay:…">…</g> -->
+      <g class="paddle" style="animation-delay:   0s;" transform="translate(20,40)">
+        <!-- Paddle 1: positioned at x=20, swings around its bottom end -->
+        <line class="sketch" x1="0" y1="0" x2="0" y2="-20"/>
+        <polygon class="sketch" points="0,-20 -5,-30 5,-30"/>
+      </g>
+      <g class="paddle" style="animation-delay:-0.25s;" transform="translate(40,60)">
+        <!-- Paddle 2: positioned at x=40, alternating phase -->
+        <line class="sketch" x1="0" y1="0" x2="0" y2="20"/>
+        <polygon class="sketch" points="0,20 -5,30 5,30"/>
+      </g>
+      <g class="paddle" style="animation-delay:-0.50s;" transform="translate(60,40)">
+        <line class="sketch" x1="0" y1="0" x2="0" y2="-20"/>
+        <polygon class="sketch" points="0,-20 -5,-30 5,-30"/>
+      </g>
+      <g class="paddle" style="animation-delay:-0.75s;" transform="translate(80,60)">
+        <line class="sketch" x1="0" y1="0" x2="0" y2="20"/>
+        <polygon class="sketch" points="0,20 -5,30 5,30"/>
+      </g>
+      <g class="paddle" style="animation-delay:-1.00s;" transform="translate(100,40)">
+        <line class="sketch" x1="0" y1="0" x2="0" y2="-20"/>
+        <polygon class="sketch" points="0,-20 -5,-30 5,-30"/>
+      </g>
+      <g class="paddle" style="animation-delay:-1.25s;" transform="translate(120,60)">
+        <line class="sketch" x1="0" y1="0" x2="0" y2="20"/>
+        <polygon class="sketch" points="0,20 -5,30 5,30"/>
+      </g>
+      <g class="paddle" style="animation-delay:-1.50s;" transform="translate(140,40)">
+        <line class="sketch" x1="0" y1="0" x2="0" y2="-20"/>
+        <polygon class="sketch" points="0,-20 -5,-30 5,-30"/>
+      </g>
+      <g class="paddle" style="animation-delay:-1.75s;" transform="translate(160,60)">
+        <line class="sketch" x1="0" y1="0" x2="0" y2="20"/>
+        <polygon class="sketch" points="0,20 -5,30 5,30"/>
+      </g>
+    </g>
+  </svg>
+</body>
+</html>

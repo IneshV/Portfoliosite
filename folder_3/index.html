@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Boat with Oars</title>
+  <style>
+    :root {
+      /* Starboard oars (8,6,4,2) — unchanged */
+      --oar8-width: 100px;
+      --oar8-pivot-x: 69%;
+      --oar8-pivot-y: 30%;
+      --oar8-angle-a: 125deg;
+      --oar8-angle-b: 200deg;
+      --oar8-period: 1.6s;
+
+      --oar6-width: 100px;
+      --oar6-pivot-x: 69%;
+      --oar6-pivot-y: 30%;
+      --oar6-angle-a: 125deg;
+      --oar6-angle-b: 200deg;
+      --oar6-period: 1.6s;
+
+      --oar4-width: 100px;
+      --oar4-pivot-x: 69%;
+      --oar4-pivot-y: 30%;
+      --oar4-angle-a: 125deg;
+      --oar4-angle-b: 200deg;
+      --oar4-period: 1.6s;
+
+      --oar2-width: 100px;
+      --oar2-pivot-x: 69%;
+      --oar2-pivot-y: 30%;
+      --oar2-angle-a: 125deg;
+      --oar2-angle-b: 200deg;
+      --oar2-period: 1.6s;
+
+      /* Port oar 7 — downward sweep */
+--oar7-width: 100px;
+--oar7-pivot-x: 69%;     /* SAME as single-oar, not mirrored */
+--oar7-pivot-y: 30%;
+--oar7-angle-a: -100deg; /* downward sweep */
+--oar7-angle-b: -25deg;
+--oar7-period: 1.6s;
+
+      /* Port oars 5, 3, 1 — downward sweep (same as oar 7) */
+      --oar5-width: 100px;
+      --oar5-pivot-x: 69%;
+      --oar5-pivot-y: 30%;
+      --oar5-angle-a: -100deg;
+      --oar5-angle-b: -25deg;
+      --oar5-period: 1.6s;
+
+      --oar3-width: 100px;
+      --oar3-pivot-x: 69%;
+      --oar3-pivot-y: 30%;
+      --oar3-angle-a: -100deg;
+      --oar3-angle-b: -25deg;
+      --oar3-period: 1.6s;
+
+      --oar1-width: 100px;
+      --oar1-pivot-x: 69%;
+      --oar1-pivot-y: 30%;
+      --oar1-angle-a: -100deg;
+      --oar1-angle-b: -25deg;
+      --oar1-period: 1.6s;
+  }
+
+    body {
+      background: #d0ecff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .boat-container {
+      position: relative;
+      width: 200px;
+      height: 120px;
+    }
+
+    .boat {
+      position: absolute;
+      top: 60px;
+      left: 100px;
+      width: 600px;
+      transform: translate(-50%, -50%);
+      z-index: 2;
+    }
+
+    /* Default oar styling */
+    .oar {
+      position: absolute;
+      width: 100px;
+      transform-origin: center left;
+      z-index: 1;
+      will-change: transform;
+    }
+    .oar.starboard { transform: rotate(135deg); }
+    .oar.port      { transform: rotate(-45deg); }
+
+    /* Wrapper + animation */
+    .oar-wrap { position: absolute; width: 100px; height: auto; z-index: 1; }
+    .oar-anim {
+      position: relative;
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* oar8 (starboard) */
+    .oar8-wrap { left: -126.5px; top: 9px; width: var(--oar8-width); }
+    #oar8 {
+      transform-origin: var(--oar8-pivot-x) var(--oar8-pivot-y);
+      transform: rotate(var(--oar8-angle-a));
+      animation: sweep-oar8 var(--oar8-period) ease-in-out infinite alternate both;
+    }
+    @keyframes sweep-oar8 {
+      from { transform: rotate(var(--oar8-angle-a)); }
+      to   { transform: rotate(var(--oar8-angle-b)); }
+    }
+
+    /* oar6 (starboard) */
+    .oar6-wrap { left: -30px; top: 9px; width: var(--oar6-width); }
+    #oar6 {
+      transform-origin: var(--oar6-pivot-x) var(--oar6-pivot-y);
+      transform: rotate(var(--oar6-angle-a));
+      animation: sweep-oar6 var(--oar6-period) ease-in-out infinite alternate both;
+    }
+    @keyframes sweep-oar6 {
+      from { transform: rotate(var(--oar6-angle-a)); }
+      to   { transform: rotate(var(--oar6-angle-b)); }
+    }
+
+    /* oar4 (starboard) */
+    .oar4-wrap { left: 63.5px; top: 9px; width: var(--oar4-width); }
+    #oar4 {
+      transform-origin: var(--oar4-pivot-x) var(--oar4-pivot-y);
+      transform: rotate(var(--oar4-angle-a));
+      animation: sweep-oar4 var(--oar4-period) ease-in-out infinite alternate both;
+    }
+    @keyframes sweep-oar4 {
+      from { transform: rotate(var(--oar4-angle-a)); }
+      to   { transform: rotate(var(--oar4-angle-b)); }
+    }
+
+    /* oar2 (starboard) */
+    .oar2-wrap { left: 157px; top: 9px; width: var(--oar2-width); }
+    #oar2 {
+      transform-origin: var(--oar2-pivot-x) var(--oar2-pivot-y);
+      transform: rotate(var(--oar2-angle-a));
+      animation: sweep-oar2 var(--oar2-period) ease-in-out infinite alternate both;
+    }
+    @keyframes sweep-oar2 {
+      from { transform: rotate(var(--oar2-angle-a)); }
+      to   { transform: rotate(var(--oar2-angle-b)); }
+    }
+
+    /* NEW: oar7 (port, downward sweep) */
+    .oar7-wrap { left: -77px; top: 67px; width: var(--oar7-width); }
+    #oar7 {
+      transform-origin: var(--oar7-pivot-x) var(--oar7-pivot-y);
+      /* start at the opposite endpoint (finish) */
+      transform: rotate(var(--oar7-angle-b));
+      animation: sweep-oar7 var(--oar7-period) ease-in-out infinite alternate both;
+      /* run the first iteration in reverse so phase matches starboard */
+      animation-direction: alternate-reverse;
+    }
+    @keyframes sweep-oar7 {
+      from { transform: rotate(var(--oar7-angle-a)); }
+      to   { transform: rotate(var(--oar7-angle-b)); }
+    }
+
+    /* oar5 (port, downward sweep) */
+    .oar5-wrap { left: 19px; top: 67px; width: var(--oar5-width); }
+    #oar5 {
+      transform-origin: var(--oar5-pivot-x) var(--oar5-pivot-y);
+      /* start at the opposite endpoint (finish) */
+      transform: rotate(var(--oar5-angle-b));
+      animation: sweep-oar5 var(--oar5-period) ease-in-out infinite alternate both;
+      animation-direction: alternate-reverse;
+    }
+    @keyframes sweep-oar5 {
+      from { transform: rotate(var(--oar5-angle-a)); }
+      to   { transform: rotate(var(--oar5-angle-b)); }
+    }
+
+    /* oar3 (port, downward sweep) */
+    .oar3-wrap { left: 113px; top: 67px; width: var(--oar3-width); }
+    #oar3 {
+      transform-origin: var(--oar3-pivot-x) var(--oar3-pivot-y);
+      transform: rotate(var(--oar3-angle-b));
+      animation: sweep-oar3 var(--oar3-period) ease-in-out infinite alternate both;
+      animation-direction: alternate-reverse;
+    }
+    @keyframes sweep-oar3 {
+      from { transform: rotate(var(--oar3-angle-a)); }
+      to   { transform: rotate(var(--oar3-angle-b)); }
+    }
+
+    /* oar1 (port, downward sweep) */
+    .oar1-wrap { left: 235px; top: 61px; width: var(--oar1-width); }
+    #oar1 {
+      transform-origin: var(--oar1-pivot-x) var(--oar1-pivot-y);
+      transform: rotate(var(--oar1-angle-b));
+      animation: sweep-oar1 var(--oar1-period) ease-in-out infinite alternate both;
+      animation-direction: alternate-reverse;
+    }
+    @keyframes sweep-oar1 {
+      from { transform: rotate(var(--oar1-angle-a)); }
+      to   { transform: rotate(var(--oar1-angle-b)); }
+    }
+  </style>
+</head>
+<body>
+  <div class="boat-container">
+    <!-- Starboard animated oars -->
+    <div class="oar8-wrap oar-wrap">
+      <img src="oar.png" id="oar8" class="oar oar-anim" alt="oar 8" />
+    </div>
+    <div class="oar6-wrap oar-wrap">
+      <img src="oar.png" id="oar6" class="oar oar-anim" alt="oar 6" />
+    </div>
+    <div class="oar4-wrap oar-wrap">
+      <img src="oar.png" id="oar4" class="oar oar-anim" alt="oar 4" />
+    </div>
+    <div class="oar2-wrap oar-wrap">
+      <img src="oar.png" id="oar2" class="oar oar-anim" alt="oar 2" />
+    </div>
+
+    <!-- Port animated oar 7 -->
+    <div class="oar7-wrap oar-wrap">
+      <img src="oar.png" id="oar7" class="oar oar-anim" alt="oar 7" />
+    </div>
+
+    <!-- Port animated oars 5, 3, 1 -->
+    <div class="oar5-wrap oar-wrap">
+      <img src="oar.png" id="oar5" class="oar oar-anim" alt="oar 5" />
+    </div>
+    <div class="oar3-wrap oar-wrap">
+      <img src="oar.png" id="oar3" class="oar oar-anim" alt="oar 3" />
+    </div>
+    <div class="oar1-wrap oar-wrap">
+      <img src="oar.png" id="oar1" class="oar oar-anim" alt="oar 1" />
+    </div>
+
+    <!-- Boat -->
+    <img src="boat.png" class="boat" alt="boat" />
+  </div>
+</body>
+</html>
